@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f2">
+<title>ألعاب أطفال تعليمية — تجويد وصلاة وسيرة وجزء عم</title>
+<meta name="description" content="عشر ألعاب قصيرة للأطفال: أحكام التجويد، خطوات الوضوء، ركعات الصلاة، سور جزء عم، السيرة، الحروف العربية، كلمات إنجليزي، وأساسيات الإسلام. تفتح على الموبايل من غير حساب ولا تحميل.">
+<style>
+:root{
+  --ink:#1d2433; --ink2:#5b6474; --hairline:#e6e1d9; --page:#f7f5f2; --card:#ffffff;
+  --blue:#2f6fed; --green:#2fa36b; --green-bg:#eaf7f0; --green-ink:#1f6b47;
+  --red:#d9534f; --red-bg:#fdeceb; --red-ink:#8f2f2c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--page); color:var(--ink); -webkit-text-size-adjust:100%;
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;
+}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 56px}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);letter-spacing:.2px}
+.brand span{width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:14px 0 6px;font-weight:700}
+.fact{margin:0;color:var(--ink2);font-size:14px}
+.intro{margin:12px 0 0;color:var(--ink2);font-size:16px;line-height:1.7}
+nav{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--hairline);margin:22px 0 0}
+nav a{color:var(--ink2);text-decoration:none;font-size:15px;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a.active{color:var(--ink);border-bottom-color:var(--ink)}
+h2{font-size:17px;margin:26px 0 12px;font-weight:700}
+.list{display:grid;gap:12px}
+.card{
+  display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);
+  border:1px solid var(--hairline);border-radius:16px;text-decoration:none;color:inherit;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.card:hover{box-shadow:0 6px 18px rgba(20,30,60,.08)}
+.card:active{transform:scale(.99)}
+.emoji{font-size:30px;line-height:1;flex:none}
+.card-text{display:flex;flex-direction:column;gap:4px;flex:1}
+.card-text strong{font-size:18px}
+.card-text span{font-size:14px;color:var(--ink2);line-height:1.5}
+.card-text .time{font-size:12px;color:#7c8798}
+.go{color:#b6c0d0;font-size:14px;flex:none}
+.note{margin:0;font-size:15px;line-height:1.8;color:var(--ink2)}
+a.source{color:var(--blue)}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink2)}
+.game{display:flex;flex-direction:column;gap:14px}
+.progress{margin:0;font-size:13px;color:var(--ink2)}
+.bar{height:8px;border-radius:99px;background:#e9e4dc;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3f8cff,#2fa36b);transition:width .25s ease}
+.question{margin:0;font-size:20px;font-weight:700;line-height:1.6}
+.prompt{margin:0;font-weight:700;line-height:1.6;text-align:center;padding:16px 12px;background:#f1f5fd;border-radius:14px}
+.prompt.arabic{font-size:clamp(24px,7vw,34px)}
+.prompt.emoji{font-size:clamp(44px,14vw,64px);line-height:1.3}
+.options{display:grid;gap:10px}
+.option{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  padding:15px 16px;min-height:52px;font:inherit;font-size:16px;text-align:right;
+  border:1px solid var(--hairline);border-radius:14px;background:var(--card);color:inherit;cursor:pointer;
+}
+.option:disabled{cursor:default}
+.option.right{border-color:var(--green);background:var(--green-bg)}
+.option.wrong{border-color:var(--red);background:var(--red-bg)}
+.option.dim{opacity:.55}
+.option.done{border-color:var(--green);background:#f1f8f4;color:#2c7a55}
+.mark{font-weight:700}
+.feedback{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;font-size:15px;line-height:1.7}
+.feedback.right{background:var(--green-bg);color:var(--green-ink)}
+.feedback.wrong{background:var(--red-bg);color:var(--red-ink)}
+.btn{
+  font:inherit;font-size:17px;font-weight:700;min-height:54px;padding:12px 18px;
+  border:0;border-radius:14px;background:var(--blue);color:#fff;cursor:pointer;width:100%;
+}
+.btn:active{transform:scale(.995)}
+.result{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:12px 0 4px}
+.result-emoji{font-size:44px;line-height:1}
+.result-score{margin:0;font-size:22px;font-weight:700}
+.stars{margin:0;font-size:22px;letter-spacing:4px}
+.result-note{margin:0;font-size:15px;color:var(--ink2);line-height:1.7}
+.steps-done{margin:6px 0 0;padding-inline-start:20px;text-align:right;font-size:15px;line-height:2}
+.order{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 10px;border-radius:99px;background:#eef3fd;color:#2b4c86}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:15px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--hairline)}
+@media (min-width:700px){ .wrap{padding:34px 28px 64px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span></span> ألعاب أطفال تعليمية</div>
+  <h1>ألعاب أطفال تعليمية</h1>
+  <p class="fact">١٠ ألعاب تفتح بلمسة</p>
+  <p class="intro">ألعاب قصيرة في التجويد والصلاة والسيرة وجزء عم والحروف والكلمات الإنجليزية وأساسيات الإسلام. تفتح على الموبايل في ثانية، من غير حساب ولا تحميل.</p>
+
+  <nav aria-label="صفحات الموقع">
+    <a href="#home" data-nav="home">الألعاب</a>
+    <a href="#tajweed" data-nav="tajweed">التجويد</a>
+    <a href="#salah" data-nav="salah">الصلاة</a>
+    <a href="#seerah" data-nav="seerah">السيرة</a>
+    <a href="#arabic" data-nav="arabic">عربي وإنجليزي</a>
+  </nav>
+
+  <main id="main"></main>
+
+  <footer>
+    الأفكار دي من قناة «أكاديمية نور القرآن» على تليجرام، اللي بتنزّل ألعاب أطفال تعليمية مجانية كملفات:
+    <a class="source" href="https://t.me/alaaacademy1" target="_blank" rel="noopener noreferrer">t.me/alaaacademy1</a>.
+    الألعاب اللي هنا من صنعنا على نفس الأفكار، ومجانية ومفتوحة لأي حد معاه اللينك.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ game content ============ */
+
+  var TAJWEED = [
+    { q: "الإدغام معناه إيه؟", options: ["إدخال حرف في حرف", "إظهار الحرف زي ما هو", "قلب الحرف لحرف تاني"], answer: 0, why: "في الإدغام النون الساكنة أو التنوين تدخل في الحرف اللي بعدها وتختفي." },
+    { q: "الإقلاب بيحصل لما النون الساكنة أو التنوين تيجي قبل حرف؟", options: ["الباء", "الميم", "اللام"], answer: 0, why: "النون تتقلب ميمًا قبل الباء، زي: مِنْ بَعْدِ ← مِمْ بَعْدِ." },
+    { q: "حروف الإظهار الحلقي عددها؟", options: ["ستة", "عشرة", "خمسة عشر"], answer: 0, why: "حروف الحلق: ء هـ ع ح غ خ." },
+    { q: "المد الطبيعي مقداره؟", options: ["حركتان", "أربع حركات", "ست حركات"], answer: 0, why: "المد الطبيعي حركتان، زي: قَالَ و يَقُولُ." },
+    { q: "الغنة بتكون في؟", options: ["النون والميم المشددتين", "الباء والتاء", "اللام والراء"], answer: 0, why: "الغنة صوت يخرج من الخيشوم، وأوضح ما تكون في النون والميم المشددتين." },
+    { q: "من حروف القلقلة؟", options: ["ق", "س", "ل"], answer: 0, why: "حروف القلقلة مجموعة في: قطب جد." },
+    { q: "الإخفاء معناه؟", options: ["نطق النون بصوت بين الإظهار والإدغام مع غنة", "إظهار النون واضحة", "حذف النون خالص"], answer: 0, why: "الإخفاء بين الإظهار والإدغام، وفيه غنة، وحروفه خمسة عشر حرفًا." },
+    { q: "المد المتصل بيحصل لما؟", options: ["حرف المد والهمز في كلمة واحدة", "حرف المد والهمز في كلمتين", "حرف المد في أول الكلمة"], answer: 0, why: "زي: جَاءَ و السَّمَاءُ، ومقداره أربع أو خمس حركات." },
+    { q: "أحكام النون الساكنة والتنوين عددها؟", options: ["أربعة", "ثلاثة", "ستة"], answer: 0, why: "إظهار، إدغام، إقلاب، إخفاء." },
+    { q: "الإدغام بغنة حروفه مجموعة في؟", options: ["ينمو", "قطب جد", "صف ذا ثنا"], answer: 0, why: "ينمو: الياء والنون والميم والواو." }
+  ];
+
+  var NOON = [
+    { prompt: "مِنْ بَعْدِ", q: "إيه حكم النون الساكنة هنا؟", options: ["إقلاب", "إظهار", "إدغام", "إخفاء"], answer: 0, why: "النون الساكنة جاء بعدها باء، فبتتقلب ميمًا: مِمْ بَعْدِ." },
+    { prompt: "مَنْ آمَنَ", q: "إيه حكم النون الساكنة هنا؟", options: ["إظهار", "إدغام", "إقلاب", "إخفاء"], answer: 0, why: "بعد النون همزة، والهمزة من حروف الحلق، فالحكم إظهار." },
+    { prompt: "أَنْزَلَ", q: "إيه حكم النون الساكنة هنا؟", options: ["إخفاء", "إظهار", "إقلاب", "إدغام"], answer: 0, why: "بعد النون زاي، والزاي من حروف الإخفاء الخمسة عشر." },
+    { prompt: "مِنْ رَبِّهِمْ", q: "إيه حكم النون الساكنة هنا؟", options: ["إدغام", "إظهار", "إخفاء", "إقلاب"], answer: 0, why: "بعد النون راء، والراء من حروف الإدغام بغير غنة." },
+    { prompt: "عَنْ كَثِيرٍ", q: "إيه حكم النون الساكنة هنا؟", options: ["إخفاء", "إدغام", "إظهار", "إقلاب"], answer: 0, why: "بعد النون كاف، والكاف من حروف الإخفاء." },
+    { prompt: "مَنْ يَعْمَلْ", q: "إيه حكم النون الساكنة هنا؟", options: ["إدغام", "إقلاب", "إظهار", "إخفاء"], answer: 0, why: "بعد النون ياء، والياء من حروف الإدغام بغنة." },
+    { prompt: "أَنْعَمْتَ", q: "إيه حكم النون الساكنة هنا؟", options: ["إخفاء", "إظهار", "إدغام", "إقلاب"], answer: 0, why: "بعد النون عين، والعين من حروف الإخفاء." },
+    { prompt: "مِنْ لَدُنْهُ", q: "إيه حكم النون الساكنة هنا؟", options: ["إدغام", "إظهار", "إخفاء", "إقلاب"], answer: 0, why: "بعد النون لام، واللام من حروف الإدغام بغير غنة." }
+  ];
+
+  var IDGHAM = [
+    { prompt: "مِنْ يَعْمَلْ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغنة", "بغير غنة"], answer: 0, why: "حرف الإدغام ياء، والياء من «ينمو»، فالإدغام بغنة." },
+    { prompt: "مِنْ رَبِّهِمْ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغير غنة", "بغنة"], answer: 0, why: "حرف الإدغام راء، والراء واللام إدغام بغير غنة." },
+    { prompt: "مِنْ وَالٍ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغنة", "بغير غنة"], answer: 0, why: "حرف الإدغام واو، والواو من «ينمو»، فالإدغام بغنة." },
+    { prompt: "مِنْ لَدُنْهُ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغير غنة", "بغنة"], answer: 0, why: "حرف الإدغام لام، واللام إدغام بغير غنة." },
+    { prompt: "مِنْ مَاءٍ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغنة", "بغير غنة"], answer: 0, why: "حرف الإدغام ميم، والميم من «ينمو»، فالإدغام بغنة." },
+    { prompt: "مِنْ نِعْمَةٍ", q: "إدغام بغنة ولا بغير غنة؟", options: ["بغنة", "بغير غنة"], answer: 0, why: "حرف الإدغام نون، والنون من «ينمو»، فالإدغام بغنة." }
+  ];
+
+  var WUDU = ["النية", "غسل الكفين", "المضمضة والاستنشاق", "غسل الوجه", "غسل اليدين إلى المرفقين", "مسح الرأس", "غسل الرجلين"];
+  var WUDU_SHOWN = ["غسل الوجه", "مسح الرأس", "النية", "غسل الرجلين", "المضمضة والاستنشاق", "غسل الكفين", "غسل اليدين إلى المرفقين"];
+
+  var RAKAAT = [
+    { q: "صلاة الفجر كام ركعة؟", options: ["ركعتان", "ثلاث ركعات", "أربع ركعات"], answer: 0, why: "الفجر ركعتان." },
+    { q: "صلاة الظهر كام ركعة؟", options: ["أربع ركعات", "ثلاث ركعات", "ركعتان"], answer: 0, why: "الظهر أربع ركعات." },
+    { q: "صلاة المغرب كام ركعة؟", options: ["ثلاث ركعات", "أربع ركعات", "ركعتان"], answer: 0, why: "المغرب ثلاث ركعات." },
+    { q: "صلاة العصر كام ركعة؟", options: ["أربع ركعات", "ثلاث ركعات", "ركعتان"], answer: 0, why: "العصر أربع ركعات." },
+    { q: "صلاة العشاء كام ركعة؟", options: ["أربع ركعات", "ثلاث ركعات", "خمس ركعات"], answer: 0, why: "العشاء أربع ركعات." },
+    { q: "كام صلاة مفروضة في اليوم؟", options: ["خمس صلوات", "ثلاث صلوات", "سبع صلوات"], answer: 0, why: "الصلوات المفروضة خمس في اليوم والليلة." }
+  ];
+
+  var JUZ = [
+    { prompt: "وَالشَّمْسِ وَضُحَاهَا", q: "دي أول آية في سورة إيه؟", options: ["الشمس", "الليل", "الضحى", "التين"], answer: 0, why: "من سورة الشمس." },
+    { prompt: "وَاللَّيْلِ إِذَا يَغْشَى", q: "دي أول آية في سورة إيه؟", options: ["الليل", "الفجر", "الشمس", "العلق"], answer: 0, why: "من سورة الليل." },
+    { prompt: "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", q: "دي أول آية في سورة إيه؟", options: ["الشرح", "الضحى", "التين", "الكوثر"], answer: 0, why: "من سورة الشرح." },
+    { prompt: "وَالتِّينِ وَالزَّيْتُونِ", q: "دي أول آية في سورة إيه؟", options: ["التين", "البلد", "العلق", "الشرح"], answer: 0, why: "من سورة التين." },
+    { prompt: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", q: "دي أول آية في سورة إيه؟", options: ["الكوثر", "الماعون", "النصر", "الإخلاص"], answer: 0, why: "من سورة الكوثر." },
+    { prompt: "قُلْ يَا أَيُّهَا الْكَافِرُونَ", q: "دي أول آية في سورة إيه؟", options: ["الكافرون", "الإخلاص", "الناس", "المسد"], answer: 0, why: "من سورة الكافرون." },
+    { prompt: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", q: "دي أول آية في سورة إيه؟", options: ["النصر", "الكوثر", "قريش", "الفلق"], answer: 0, why: "من سورة النصر." },
+    { prompt: "قُلْ هُوَ اللَّهُ أَحَدٌ", q: "دي أول آية في سورة إيه؟", options: ["الإخلاص", "الفلق", "الناس", "الكافرون"], answer: 0, why: "من سورة الإخلاص." },
+    { prompt: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", q: "دي أول آية في سورة إيه؟", options: ["الفلق", "الناس", "الإخلاص", "المسد"], answer: 0, why: "من سورة الفلق." },
+    { prompt: "وَالْعَصْرِ", q: "دي أول آية في سورة إيه؟", options: ["العصر", "الهمزة", "التكاثر", "القارعة"], answer: 0, why: "من سورة العصر." }
+  ];
+
+  var SEERAH = [
+    { q: "النبي ﷺ اتولد في أي مدينة؟", options: ["مكة", "المدينة", "الطائف"], answer: 0, why: "اتولد في مكة." },
+    { q: "الوحي نزل أول مرة في غار إيه؟", options: ["غار حراء", "غار ثور", "غار الكهف"], answer: 0, why: "أول الوحي كان في غار حراء." },
+    { q: "مين أول من آمن بالنبي ﷺ من الستات؟", options: ["خديجة رضي الله عنها", "عائشة رضي الله عنها", "فاطمة رضي الله عنها"], answer: 0, why: "السيدة خديجة رضي الله عنها أول من آمن به." },
+    { q: "النبي ﷺ هاجر لمين مدينة؟", options: ["المدينة", "مكة", "اليمن"], answer: 0, why: "هاجر للمدينة، وكان اسمها يثرب." },
+    { q: "كام كان عمر النبي ﷺ لما نزل عليه الوحي؟", options: ["أربعين سنة", "ثلاثين سنة", "خمسين سنة"], answer: 0, why: "نزل الوحي عليه وهو عنده أربعين سنة." },
+    { q: "مين اللي ربّاه بعد وفاة جده؟", options: ["عمه أبو طالب", "عمه العباس", "جده عبد المطلب"], answer: 0, why: "بعد وفاة جده ربّاه عمه أبو طالب." },
+    { q: "إيه اسم أم النبي ﷺ؟", options: ["آمنة بنت وهب", "خديجة بنت خويلد", "حليمة السعدية"], answer: 0, why: "أمه آمنة بنت وهب، وجده عبد المطلب." },
+    { q: "مين أول من أذّن في الإسلام؟", options: ["بلال بن رباح", "أبو بكر الصديق", "عمر بن الخطاب"], answer: 0, why: "بلال بن رباح رضي الله عنه أول من أذّن." },
+    { q: "أول سورة نزلت من القرآن؟", options: ["العلق", "الفاتحة", "البقرة"], answer: 0, why: "أول ما نزل قوله تعالى: اقْرَأْ بِاسْمِ رَبِّكَ، من سورة العلق." },
+    { q: "كام سنة عاش النبي ﷺ؟", options: ["ثلاث وستين سنة", "خمسين سنة", "سبعين سنة"], answer: 0, why: "عاش ﷺ ثلاثًا وستين سنة." }
+  ];
+
+  var ARABIC = [
+    { prompt: "بطة", q: "أول حرف في الكلمة إيه؟", options: ["ب", "ت", "ن"], answer: 0, why: "بطة بتبدأ بحرف الباء." },
+    { prompt: "تفاحة", q: "أول حرف في الكلمة إيه؟", options: ["ت", "ف", "ث"], answer: 0, why: "تفاحة بتبدأ بحرف التاء." },
+    { prompt: "شمس", q: "أول حرف في الكلمة إيه؟", options: ["ش", "س", "ص"], answer: 0, why: "شمس بتبدأ بحرف الشين." },
+    { prompt: "قمر", q: "أول حرف في الكلمة إيه؟", options: ["ق", "ك", "ف"], answer: 0, why: "قمر بيبدأ بحرف القاف." },
+    { prompt: "كتاب", q: "أول حرف في الكلمة إيه؟", options: ["ك", "ق", "ت"], answer: 0, why: "كتاب بيبدأ بحرف الكاف." },
+    { prompt: "ماء", q: "أول حرف في الكلمة إيه؟", options: ["م", "ن", "و"], answer: 0, why: "ماء بيبدأ بحرف الميم." },
+    { prompt: "فيل", q: "أول حرف في الكلمة إيه؟", options: ["ف", "ق", "ب"], answer: 0, why: "فيل بيبدأ بحرف الفاء." },
+    { prompt: "نحلة", q: "أول حرف في الكلمة إيه؟", options: ["ن", "م", "ه"], answer: 0, why: "نحلة بتبدأ بحرف النون." }
+  ];
+
+  var ENGLISH = [
+    { prompt: "🍎", q: "What is this?", options: ["Apple", "Banana", "Orange"], answer: 0, why: "Apple = تفاحة." },
+    { prompt: "🐈", q: "What is this?", options: ["Cat", "Dog", "Bird"], answer: 0, why: "Cat = قطة." },
+    { prompt: "🚗", q: "What is this?", options: ["Car", "Bus", "Train"], answer: 0, why: "Car = عربية." },
+    { prompt: "☀️", q: "What is this?", options: ["Sun", "Moon", "Star"], answer: 0, why: "Sun = شمس." },
+    { prompt: "🐘", q: "What is this?", options: ["Elephant", "Lion", "Bear"], answer: 0, why: "Elephant = فيل." },
+    { prompt: "📚", q: "What is this?", options: ["Book", "Pen", "Bag"], answer: 0, why: "Book = كتاب." },
+    { prompt: "🏠", q: "What is this?", options: ["House", "School", "Garden"], answer: 0, why: "House = بيت." },
+    { prompt: "🐟", q: "What is this?", options: ["Fish", "Bird", "Frog"], answer: 0, why: "Fish = سمكة." }
+  ];
+
+  var BASICS = [
+    { q: "أركان الإسلام كام ركن؟", options: ["خمسة", "ثلاثة", "سبعة"], answer: 0, why: "الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت." },
+    { q: "المسلمين بيصلّوا في اليوم كام صلاة مفروضة؟", options: ["خمس", "ثلاث", "سبع"], answer: 0, why: "خمس صلوات: الفجر والظهر والعصر والمغرب والعشاء." },
+    { q: "كتاب المسلمين إيه؟", options: ["القرآن الكريم", "الإنجيل", "التوراة"], answer: 0, why: "القرآن الكريم هو كتاب المسلمين." },
+    { q: "القبلة اللي بنصلي ناحيتها هي؟", options: ["الكعبة", "المسجد النبوي", "المسجد الأقصى"], answer: 0, why: "بنصلي في اتجاه الكعبة في مكة." },
+    { q: "أول سورة في المصحف؟", options: ["الفاتحة", "البقرة", "الناس"], answer: 0, why: "أول سورة في المصحف هي الفاتحة." },
+    { q: "شهر الصيام عند المسلمين؟", options: ["رمضان", "شعبان", "محرم"], answer: 0, why: "الصيام في شهر رمضان." }
+  ];
+
+  /* ============ game list ============ */
+  var GAMES = [
+    { id: "tajweed", emoji: "📗", name: "كنز التجويد", detail: "عشرة أسئلة على أحكام التجويد: إدغام وإقلاب وإظهار وإخفاء ومدود.", time: "٥ دقايق" },
+    { id: "noon", emoji: "🔎", name: "أحكام النون الساكنة", detail: "اقرأ الكلمة واعرف حكم النون الساكنة فيها.", time: "٤ دقايق" },
+    { id: "idgham", emoji: "🎯", name: "تحدي الإدغام", detail: "إدغام بغنة ولا بغير غنة؟ اختبر نفسك في حروف «ينمو» و«ل ر».", time: "٣ دقايق" },
+    { id: "salah", emoji: "🕌", name: "مغامرة الصلاة", detail: "رتّب خطوات الوضوء بالترتيب الصح، خطوة ورا خطوة.", time: "٣ دقايق" },
+    { id: "rakaat", emoji: "🔢", name: "ركعات الصلاة", detail: "كام ركعة في كل صلاة مفروضة؟", time: "٢ دقيقة" },
+    { id: "juz", emoji: "🌙", name: "رحلة جزء عم", detail: "اقرأ أول آية واعرف اسم السورة من بين أربع.", time: "٥ دقايق" },
+    { id: "seerah", emoji: "🕋", name: "حكايات النبي ﷺ", detail: "أسئلة بسيطة في السيرة النبوية للأطفال.", time: "٥ دقايق" },
+    { id: "arabic", emoji: "🔤", name: "عالم الحروف العربي", detail: "إيه أول حرف في الكلمة؟ اختار من ثلاث.", time: "٣ دقايق" },
+    { id: "english", emoji: "🇬🇧", name: "Kids English World", detail: "شوف الصورة واختار الكلمة الإنجليزية الصح.", time: "٣ دقايق" },
+    { id: "basics", emoji: "⭐", name: "أساسيات الإسلام", detail: "أركان الإسلام والصلوات والقرآن والقبلة، أسئلة سهلة.", time: "٣ دقايق" }
+  ];
+
+  var TITLES = { home: "ألعاب أطفال تعليمية — تجويد وصلاة وسيرة وجزء عم" };
+  GAMES.forEach(function (g) { TITLES[g.id] = g.name + " — ألعاب أطفال تعليمية"; });
+
+  var main = document.getElementById("main");
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function renderHome() {
+    var h2 = el("h2", null, "اختار لعبة");
+    var list = el("div", "list");
+    GAMES.forEach(function (game) {
+      var a = el("a", "card");
+      a.href = "#" + game.id;
+      var emoji = el("span", "emoji", game.emoji);
+      emoji.setAttribute("aria-hidden", "true");
+      var text = el("span", "card-text");
+      text.appendChild(el("strong", null, game.name));
+      text.appendChild(el("span", null, game.detail));
+      text.appendChild(el("span", "time", game.time));
+      var go = el("span", "go", "▶");
+      go.setAttribute("aria-hidden", "true");
+      a.appendChild(emoji); a.appendChild(text); a.appendChild(go);
+      list.appendChild(a);
+    });
+    main.appendChild(h2);
+    main.appendChild(list);
+    main.appendChild(el("h2", null, "قبل ما تبدأ"));
+    main.appendChild(el("p", "note", "اللعب من غير حساب ولا تحميل، وتقدر تسيب اللعبة في أي وقت وترجع تبدأ من الأول. الألعاب دي مناسبة للأطفال من ٦ سنين وفوق، ويستحسن ابنك يلعب معاك أول مرة، ويراجع الإجابات معاك."));
+  }
+
+  /* ============ quiz engine ============ */
+  function quizGame(config) {
+    var state = { index: 0, picked: null, score: 0, done: false };
+    var wrap = el("div", "game");
+
+    function render() {
+      wrap.innerHTML = "";
+      var total = config.rounds.length;
+
+      if (state.done) {
+        var result = el("div", "result");
+        var emoji = el("div", "result-emoji", state.score >= config.goodScore ? config.winEmoji : config.tryEmoji);
+        emoji.setAttribute("aria-hidden", "true");
+        result.appendChild(emoji);
+        result.appendChild(el("p", "result-score", "نتيجتك " + state.score + " من " + total));
+        if (config.stars) {
+          var stars = state.score >= 9 ? "⭐⭐⭐" : state.score >= 7 ? "⭐⭐" : state.score >= 5 ? "⭐" : "";
+          if (stars) { var s = el("p", "stars", stars); s.setAttribute("aria-hidden", "true"); result.appendChild(s); }
+        }
+        result.appendChild(el("p", "result-note", state.score >= config.goodScore ? config.goodNote : config.tryNote));
+        var again = el("button", "btn", "العب تاني");
+        again.type = "button";
+        again.addEventListener("click", function () { state = { index: 0, picked: null, score: 0, done: false }; render(); });
+        result.appendChild(again);
+        wrap.appendChild(result);
+        return;
+      }
+
+      var round = config.rounds[state.index];
+      wrap.appendChild(el("p", "progress", "سؤال " + (state.index + 1) + " من " + total + " · نتيجتك " + state.score));
+      var bar = el("div", "bar");
+      var fill = el("span");
+      fill.style.width = ((state.index + 1) / total) * 100 + "%";
+      bar.appendChild(fill);
+      bar.setAttribute("aria-hidden", "true");
+      wrap.appendChild(bar);
+      if (round.prompt) {
+        var isEmoji = /^[^\u0600-\u06FF]+$/.test(round.prompt) && round.prompt.length <= 4;
+        var prompt = el("p", "prompt " + (isEmoji ? "emoji" : "arabic"), round.prompt);
+        if (isEmoji) prompt.setAttribute("aria-hidden", "true");
+        wrap.appendChild(prompt);
+      }
+      wrap.appendChild(el("p", "question", round.q));
+
+      var options = el("div", "options");
+      round.options.forEach(function (option, i) {
+        var cls = "option";
+        if (state.picked !== null) {
+          if (i === round.answer) cls += " right";
+          else if (i === state.picked) cls += " wrong";
+          else cls += " dim";
+        }
+        var button = el("button", cls);
+        button.type = "button";
+        button.appendChild(document.createTextNode(option));
+        if (state.picked !== null && i === round.answer) {
+          var mark = el("span", "mark", " ✓");
+          mark.setAttribute("aria-hidden", "true");
+          button.appendChild(mark);
+        }
+        button.disabled = state.picked !== null;
+        button.addEventListener("click", function () {
+          if (state.picked !== null) return;
+          state.picked = i;
+          if (i === round.answer) state.score += 1;
+          render();
+        });
+        options.appendChild(button);
+      });
+      wrap.appendChild(options);
+
+      if (state.picked !== null) {
+        var good = state.picked === round.answer;
+        var feedback = el("div", "feedback " + (good ? "right" : "wrong"));
+        feedback.appendChild(el("strong", null, good ? "إجابة صح 👏" : "الإجابة الصح هي: " + round.options[round.answer]));
+        feedback.appendChild(el("span", null, round.why));
+        wrap.appendChild(feedback);
+
+        var next = el("button", "btn", state.index + 1 >= total ? "شوف نتيجتك" : "السؤال اللي بعده");
+        next.type = "button";
+        next.addEventListener("click", function () {
+          if (state.index + 1 >= total) { state.done = true; }
+          else { state.index += 1; state.picked = null; }
+          render();
+        });
+        wrap.appendChild(next);
+      }
+    }
+
+    render();
+    return wrap;
+  }
+
+  /* ============ order engine (wudu) ============ */
+  function salahGame() {
+    var state = { placed: 0, wrong: null };
+    var wrap = el("div", "game");
+
+    function render() {
+      wrap.innerHTML = "";
+      var total = WUDU.length;
+
+      if (state.placed === total) {
+        var result = el("div", "result");
+        var emoji = el("div", "result-emoji", "🕌");
+        emoji.setAttribute("aria-hidden", "true");
+        result.appendChild(emoji);
+        result.appendChild(el("p", "result-score", "رتّبت خطوات الوضوء كلها صح"));
+        var list = el("ol", "steps-done");
+        WUDU.forEach(function (step) { list.appendChild(el("li", null, step)); });
+        result.appendChild(list);
+        var again = el("button", "btn", "العب تاني");
+        again.type = "button";
+        again.addEventListener("click", function () { state = { placed: 0, wrong: null }; render(); });
+        result.appendChild(again);
+        wrap.appendChild(result);
+        return;
+      }
+
+      wrap.appendChild(el("p", "progress", "الخطوة " + (state.placed + 1) + " من " + total));
+      var bar = el("div", "bar");
+      var fill = el("span");
+      fill.style.width = (state.placed / total) * 100 + "%";
+      bar.appendChild(fill);
+      bar.setAttribute("aria-hidden", "true");
+      wrap.appendChild(bar);
+      wrap.appendChild(el("p", "question", "دوس على الخطوة اللي بعدها في الوضوء"));
+
+      var options = el("div", "options");
+      WUDU_SHOWN.forEach(function (step) {
+        var isDone = WUDU.indexOf(step) < state.placed;
+        var cls = "option" + (isDone ? " done" : "") + (state.wrong === step ? " wrong" : "");
+        var button = el("button", cls);
+        button.type = "button";
+        button.appendChild(document.createTextNode(step));
+        if (isDone) {
+          var mark = el("span", "mark", " ✓");
+          mark.setAttribute("aria-hidden", "true");
+          button.appendChild(mark);
+        }
+        button.disabled = isDone;
+        button.addEventListener("click", function () {
+          if (step === WUDU[state.placed]) { state.wrong = null; state.placed += 1; }
+          else { state.wrong = step; }
+          render();
+        });
+        options.appendChild(button);
+      });
+      wrap.appendChild(options);
+
+      if (state.wrong) {
+        var feedback = el("div", "feedback wrong");
+        feedback.appendChild(el("strong", null, "مش دي الخطوة اللي بعدها"));
+        feedback.appendChild(el("span", null, "بص على اللي عملته وفكّر في الترتيب، وجرّب تاني."));
+        wrap.appendChild(feedback);
+      }
+
+      if (state.placed > 0) {
+        var order = el("div", "order");
+        order.setAttribute("aria-live", "polite");
+        WUDU.slice(0, state.placed).forEach(function (step, i) {
+          order.appendChild(el("span", "chip", (i + 1) + ". " + step));
+        });
+        wrap.appendChild(order);
+      }
+    }
+
+    render();
+    return wrap;
+  }
+
+  function gamePage(title, node) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(el("h2", null, title));
+    frag.appendChild(node);
+    var back = el("a", "back", "رجوع للألعاب");
+    back.href = "#home";
+    frag.appendChild(back);
+    return frag;
+  }
+
+  function quizConfig(rounds, opts) {
+    return {
+      rounds: rounds,
+      goodScore: opts.goodScore || Math.ceil(rounds.length * 0.7),
+      winEmoji: opts.winEmoji || "🏆",
+      tryEmoji: opts.tryEmoji || "💪",
+      stars: !!opts.stars,
+      goodNote: opts.goodNote || "شغل ممتاز، كمّل كده.",
+      tryNote: opts.tryNote || "محاولة حلوة، جرّب تاني وهتلاقي نفسك أحسن."
+    };
+  }
+
+  var BUILDERS = {
+    tajweed: function () { return quizGame(quizConfig(TAJWEED, { goodScore: 7, stars: true, winEmoji: "🏆", goodNote: "شغل ممتاز، حفظت أحكام التجويد كويس." })); },
+    noon: function () { return quizGame(quizConfig(NOON, { winEmoji: "🔎", goodNote: "ما شاء الله، أحكام النون واضحة عندك." })); },
+    idgham: function () { return quizGame(quizConfig(IDGHAM, { winEmoji: "🎯", goodNote: "تمام، حروف الإدغام بغنة وبغير غنة ثابتة." })); },
+    salah: function () { return salahGame(); },
+    rakaat: function () { return quizGame(quizConfig(RAKAAT, { winEmoji: "🔢", goodNote: "عرفت ركعات كل صلاة." })); },
+    juz: function () { return quizGame(quizConfig(JUZ, { winEmoji: "🌟", tryEmoji: "📖", goodNote: "ما شاء الله، جزء عم في جيبك.", tryNote: "كمّل حفظك وجرّب تاني، كل محاولة بتفرق." })); },
+    seerah: function () { return quizGame(quizConfig(SEERAH, { winEmoji: "🕋", goodNote: "ما شاء الله، عرفت حاجات حلوة من سيرة النبي ﷺ." })); },
+    arabic: function () { return quizGame(quizConfig(ARABIC, { winEmoji: "🔤", goodNote: "عرفت الحروف الأولانية كلها." })); },
+    english: function () { return quizGame(quizConfig(ENGLISH, { winEmoji: "🌟", goodNote: "Great job! عرفت الكلمات كلها." })); },
+    basics: function () { return quizGame(quizConfig(BASICS, { winEmoji: "⭐", goodNote: "ما شاء الله، الأساسيات واضحة." })); }
+  };
+
+  function route() {
+    var hash = (location.hash || "#home").replace("#", "");
+    if (!TITLES[hash]) hash = "home";
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.getAttribute("data-nav") === hash) a.classList.add("active");
+      else if (hash !== "home" && ["tajweed", "noon", "idgham"].indexOf(hash) > -1 && a.getAttribute("data-nav") === "tajweed") a.classList.add("active");
+      else if (hash !== "home" && ["salah", "rakaat"].indexOf(hash) > -1 && a.getAttribute("data-nav") === "salah") a.classList.add("active");
+      else if (hash === "seerah" && a.getAttribute("data-nav") === "seerah") a.classList.add("active");
+      else if (["arabic", "english", "basics", "juz"].indexOf(hash) > -1 && a.getAttribute("data-nav") === "arabic") a.classList.add("active");
+      else a.classList.remove("active");
+    });
+    document.title = TITLES[hash];
+    main.innerHTML = "";
+    if (hash === "home") {
+      renderHome();
+    } else {
+      var game = GAMES.filter(function (g) { return g.id === hash; })[0];
+      main.appendChild(gamePage(game.name, BUILDERS[hash]()));
+    }
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
